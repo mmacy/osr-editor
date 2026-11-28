@@ -66,6 +66,7 @@ These are contracts, not suggestions — see the corresponding spec sections bef
     | `uv run python scripts/check_screenshots.py --produced frontend/test-results/produced-shots.txt` | repo root | the screenshot set, after `npm run shots` |
 
     The spec type-check projects are deliberately Node-only (`lib: ["ESNext"]`, `types: ["node"]`), so a spec needing browser globals inside a `page.evaluate` body declares `/// <reference lib="dom" />` at file scope rather than widening the tsconfig.
+- CI runs by what a change touches. A change to any code file runs every job. A change to published docs alone (`mkdocs.yml`, the site pages under `docs/`, and the screenshots under `docs/assets/screenshots/`) runs only the `docs` job, which checks the screenshot references and builds the site. A change to unpublished docs alone (the `paths-ignore` list in `.github/workflows/ci.yml`: this file, `README.md`, `CHANGELOG.md`, `.claude/`, and the design documents under `docs/`) runs no CI at all, and a file in neither list counts as code. Because a docs-only change skips the `screenshots` job, a page edit that adds or drops a shot reference first meets the harness check on the next code change, so run `npm run shots` and `scripts/check_screenshots.py --produced` locally for such an edit.
 - Golden `adventure.json` fixtures load against the pinned osrlib in CI, so an upstream change in document semantics fails loudly here first. Test fixtures use freely licensed or original material only — no retail module content enters the repository.
 
 ## Documentation screenshots
