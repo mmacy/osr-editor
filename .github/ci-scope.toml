@@ -20,22 +20,22 @@ suite = "backend"
 # frontend/ or the two Playwright directories, and no backend test reads them.
 [jobs.backend]
 skip_for = ["frontend/**", "tests/e2e/**", "tests/screenshots/**"]
+roots = ["src/**", "tests/**"]
 
 # Every step runs in frontend/ (prettier, eslint, tsc -b, vitest, vite build), and the app
 # imports nothing outside frontend/. The generated types it uses are committed there.
 [jobs.frontend]
 skip_for = ["src/**", "tests/**", "scripts/**", "pyproject.toml", "uv.lock", ".python-version"]
+ts_roots = ["frontend/**"]
+ts_within = ["frontend/**"]
 
 # scripts/generate_types.py imports osreditor.app and runs openapi-typescript from
-# frontend/node_modules, so src/, the Python lock, the frontend's package files, and the
-# committed output can change its result. The rest of frontend/ and tests/ cannot.
+# frontend/, so src/, the Python lock, and any file under frontend/ can change its result
+# (what openapi-typescript reads from its working directory is not something a test can
+# pin). tests/ and the other scripts cannot.
 [jobs.types]
+roots = ["scripts/generate_types.py"]
 skip_for = [
-  "frontend/**",
-  "!frontend/package.json",
-  "!frontend/package-lock.json",
-  "!frontend/.nvmrc",
-  "!frontend/src/types/generated/**",
   "tests/**",
   "scripts/check_screenshots.py",
   "scripts/record_prose_fixtures.py",
@@ -56,6 +56,9 @@ skip_for = [
   "scripts/record_prose_fixtures.py",
   "scripts/release/**",
 ]
+roots = ["src/**"]
+ts_roots = ["tests/e2e/**"]
+ts_within = ["tests/e2e/**", "frontend/src/**"]
 
 # The capture runs the same app and imports the e2e helpers, so tests/e2e/ stays in.
 [jobs.screenshots]
@@ -67,6 +70,9 @@ skip_for = [
   "scripts/record_prose_fixtures.py",
   "scripts/release/**",
 ]
+roots = ["src/**"]
+ts_roots = ["tests/screenshots/**"]
+ts_within = ["tests/screenshots/**", "tests/e2e/**", "frontend/src/**"]
 
 # The site reads docs/ and mkdocs.yml, imports osreditor through mkdocstrings, excerpts
 # tests/example_importer.py through snippets, and runs scripts/check_screenshots.py.
@@ -79,6 +85,7 @@ skip_for = [
   "scripts/record_prose_fixtures.py",
   "scripts/release/**",
 ]
+roots = ["src/**", "scripts/check_screenshots.py", "tests/example_importer.py"]
 
 # Prose that no test, check, or site build reads. scripts/release/check_dist.py reads the
 # README, but only release.yml runs it.
