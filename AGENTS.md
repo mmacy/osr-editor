@@ -72,6 +72,15 @@ These are contracts, not suggestions — see the corresponding spec sections bef
 
 **A PR that changes a screenshotted surface re-captures in the same PR** (`cd frontend && npm run shots`). This is a convention the tooling does not enforce, and CI never compares pixels — so a cosmetic drift stays green while the committed image quietly ages. The harness, the setup it needs, what the `screenshots` job does and does not prove, and the `scripts/check_screenshots.py` gate are in `.claude/skills/screenshots/SKILL.md`.
 
+## Crashes come first
+
+A crash is a 500 response or a traceback from the server, or an uncaught error that breaks the page. A hang or a process that dies is also a crash. A refusal that the editor documents is not a crash: a rejected op, a 409 for a stale revision, or a validation error or diagnostic for bad content. The inputs include request bodies, edit ops, and the documents and workdirs a user opens or imports.
+
+- A crash is the highest priority. Fix it in the current work session, ahead of other planned work. A crash that a user's request or document can cause comes before every other crash.
+- A crash found while working on something else is fixed in the same session. Do not leave it, and do not defer it to an issue. If the fix needs a decision only the maintainer can make, stop and ask at once.
+- A crash fix includes a test that reproduces the crash.
+- A release waits until the work already in flight is complete. When no other work is in flight or planned for the session, fix the crash and release at once, following the runbook in `.claude/skills/release/SKILL.md`.
+
 ## Releasing
 
 The version lives in `pyproject.toml` alone and the bump procedure is: edit the version, run `uv lock`, and nothing else. A PR that changes user-visible behavior adds its `CHANGELOG.md` bullet in the same PR. The full runbook — changelog and link-reference discipline, the annotated tag that drives `release.yml`, the local dry run, recovery, and the 0.1.0 one-time setup provenance — is `.claude/skills/release/SKILL.md`.
