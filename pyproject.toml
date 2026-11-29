@@ -1,6 +1,6 @@
 [project]
 name = "osr-editor"
-version = "0.2.0"
+version = "0.3.0"
 description = "Local GUI editor for creating and modifying osrlib adventure modules."
 readme = "README.md"
 # The code is MIT, and the built package contains no Open Game Content: the editor

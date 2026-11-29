@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-29
+
 ### Added
 
 - The project and conversion screens have an **Open Game License** button in the header. It opens the Open Game License 1.0a that covers the monsters, items, treasure types, and encounter tables the editor displays, with its Section 15 copyright notice. The editor reads the license from the installed osrlib package through the new `GET /api/catalogs/license` route.
@@ -87,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Phase 1 — projects and prose: the home screen (recents, new adventure, open by path, `osr-editor PATH`), native project create/open with the `editor.json` sidecar, the document service (atomic op batches with revisions and 409 stale-revision safety, bounded undo/redo, always-saved persistence), live content-validation diagnostics with click-to-navigate addresses, the adventure/town/hooks/wandering forms in the pencil-palette design language, the open-time fidelity warning for documents a newer osrlib wrote, and export of the stamped document to any path.
 - Phase 0 scaffolding: the wired FastAPI + Vite skeleton (`osr-editor` serves the built frontend and `/api/status`), canonical adventure serialization with a committed round-trip golden fixture, the locked ops/revision/diagnostics envelope, the auth dependency seam, the `ProjectStore` protocol with a local filesystem store, and pydantic→TypeScript type generation with a CI drift gate.
 
-[Unreleased]: https://github.com/mmacy/osr-editor/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mmacy/osr-editor/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/mmacy/osr-editor/releases/tag/v0.3.0
 [0.2.0]: https://github.com/mmacy/osr-editor/releases/tag/v0.2.0
 [0.1.0]: https://github.com/mmacy/osr-editor/releases/tag/v0.1.0
