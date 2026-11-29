@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 
-import { completeNotices } from './notices'
+import { completeNotices } from './notices.ts'
 
 const HEADER = '# Licenses\n\nThe app bundles dependencies which contain the following licenses:\n'
 
