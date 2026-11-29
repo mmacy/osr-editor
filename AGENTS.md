@@ -95,7 +95,7 @@ Package code is MIT, and the wheel contains no game content. The catalogs the ap
 - The name "Old-School Essentials" may appear only as attribution (where data came from), never in a title, tagline, description, or keyword that says what the editor is or works with. The projects use the OGL alone, not Necrotic Gnome's Third-Party License.
 - Cloning a catalog monster or item copies its SRD entry into the user's document, and the clone dialogs and docs say so.
 - A module a user writes is theirs. A document converted from a published module contains the publisher's text and is governed by the publisher's copyright and license. Either kind stays in the user's project directory: no editor feature may persist module content outside the user's project or workdir, except explicit user-invoked publish and export to destinations the user chooses.
-- The Vite build writes `static/THIRD-PARTY-NOTICES.md` (the bundled npm packages and their license texts), which ships in the wheel and its `licenses/` directory. `scripts/release/check_dist.py` fails a wheel without it.
+- The Vite build writes `static/THIRD-PARTY-NOTICES.md` (the bundled npm packages and their license texts), which ships in the wheel and its `licenses/` directory. A bundled package that includes no LICENSE file gets its declared license from `SUPPLEMENTS` in `frontend/notices.ts`, and the build fails when a package has neither. `scripts/release/check_dist.py` fails a wheel without the file or with an entry that has no license text.
 
 ## Readability when communicating with the user and writing docs
 

@@ -4,9 +4,11 @@ import react from '@vitejs/plugin-react'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
+import { completeNoticesPlugin, NOTICES_FILE_NAME } from './notices'
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), completeNoticesPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
@@ -20,7 +22,8 @@ export default defineConfig({
     // (MIT and others) require their notices to travel with it. Vite writes
     // every bundled package's name, version, and license text to this file
     // beside index.html, so the wheel ships it with the static tree.
-    license: { fileName: 'THIRD-PARTY-NOTICES.md' },
+    // completeNoticesPlugin fills in packages that include no LICENSE file.
+    license: { fileName: NOTICES_FILE_NAME },
   },
   server: {
     proxy: {
