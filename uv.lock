@@ -588,7 +588,7 @@ docs = [
 
 [[package]]
 name = "osr-forge"
-version = "0.2.0"
+version = "0.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
@@ -599,9 +599,9 @@ dependencies = [
     { name = "pypdfium2" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/ed/37a5caa491150f7148af9239f31c9f06ae4a18ff743d771ad0d097d1c834/osr_forge-0.2.0.tar.gz", hash = "sha256:f4b799ac70aa7a1a00c97dc801e62d8fcea2077d6df639cfcb8143d0ac4a29ec", size = 159949, upload-time = "2026-10-05T05:35:31.791Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/5f/f9b434a0da9878545f72eed0e1b489c50d47724880a87487ff1977c33ee9/osr_forge-0.2.1.tar.gz", hash = "sha256:b8308c19d8390525d7832f2abb50ebfda4438e65780df078f4034f20c1a35fae", size = 160196, upload-time = "2026-11-29T17:18:20.879Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ea/bf/fa7cadddf59d1bc77610eb41c22496719ce4a3b49a24334659e81979fbbe/osr_forge-0.2.0-py3-none-any.whl", hash = "sha256:418576b37d2b07f718762ef79051438d61c6c84f77c6d88761141a732173df35", size = 179133, upload-time = "2026-10-05T05:35:30.229Z" },
+    { url = "https://files.pythonhosted.org/packages/40/79/4478b3d2c1e5dbe25ab09f80b0870dcc1f8c1eb1323c4c8209a6519a768b/osr_forge-0.2.1-py3-none-any.whl", hash = "sha256:7dbb19a19ece37388c1e56a6cec87dcdcc352cb6891fbfdaba42a8f58d267365", size = 179272, upload-time = "2026-11-29T17:18:19.475Z" },
 ]
 
 [[package]]
