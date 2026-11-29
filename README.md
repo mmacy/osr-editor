@@ -113,4 +113,12 @@ Releases are tag-driven; the runbook lives in [`AGENTS.md`](https://github.com/m
 
 ## License
 
-MIT. osr-editor ships no game content — osrlib includes the OGL data. Modules you author or convert are yours and stay in your project directories.
+osr-editor's code is licensed under the MIT license (see `LICENSE`).
+
+The monsters, items, treasure types, and tables that the editor displays come from [osrlib](https://github.com/mmacy/osrlib-python), which compiles them from the Old-School Essentials System Reference Document. They are Open Game Content under the Open Game License 1.0a. The osr-editor package contains none of that content, because the editor reads it from the installed osrlib while it runs. `LICENSE-OGL.md` identifies the Open Game Content in this repository and its documentation, which includes screenshots of catalog entries, and reproduces the license. The app shows the license when you select **Open Game License** in the project screen's header.
+
+When you clone a catalog monster or item, the editor copies its SRD entry into your `adventure.json`, so that document then contains Open Game Content. If you share such a document, include the Open Game License with its Section 15 notice.
+
+A module you write is yours. A document converted from a published module contains that publisher's text, so the publisher's copyright and license govern it, and you keep it for your own table unless that license lets you share it. Either kind of module stays in your project directory.
+
+The built frontend includes third-party npm packages, and the package lists them with their license texts in `osreditor/static/THIRD-PARTY-NOTICES.md`. The [licensing page](https://mmacy.github.io/osr-editor/licensing/) has the details.

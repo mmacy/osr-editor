@@ -7,6 +7,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { HomeIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
+import { OpenGameLicenseButton } from '@/components/license-dialog'
 import { ProviderDialog, ProviderStrip } from '@/components/provider-dialog'
 import { StageTable } from '@/components/stage-table'
 import { Badge } from '@/components/ui/badge'
@@ -163,6 +164,7 @@ export function ConversionView({ initial }: { initial: ConversionState }) {
         >
           {conversion.state}
         </Badge>
+        <OpenGameLicenseButton />
       </header>
 
       <StageTable rows={conversion.stages} />

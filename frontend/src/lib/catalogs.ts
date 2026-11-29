@@ -34,6 +34,7 @@ export const loadTreasureTypeCatalog = once(
   async () => (await api.getTreasureTypeCatalog()).treasure_types,
 )
 export const loadEncounterTables = once(async () => (await api.getEncounterTableCatalog()).tables)
+export const loadCatalogLicense = once(async () => (await api.getCatalogLicense()).text)
 
 // A catalog for a component: null while loading, then the loaded value.
 // Errors stay quiet here — the picker renders its empty state and the cleared

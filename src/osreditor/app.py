@@ -46,12 +46,14 @@ from osreditor.aids import (
     run_prose,
 )
 from osreditor.catalogs import (
+    CatalogLicenseResponse,
     EncounterTableCatalogResponse,
     EquipmentCatalogResponse,
     MagicItemCatalogResponse,
     MonsterCatalogResponse,
     TreasureTypeCatalogResponse,
     catalog_item,
+    catalog_license,
     catalog_monster,
     encounter_table_catalog,
     equipment_catalog,
@@ -1627,6 +1629,19 @@ def get_encounter_table_catalog(user: CurrentUser) -> EncounterTableCatalogRespo
         the level's band table.
     """
     return encounter_table_catalog()
+
+
+@router.get("/api/catalogs/license")
+def get_catalog_license(user: CurrentUser) -> CatalogLicenseResponse:
+    """Report the Open Game License that covers every catalog route's content.
+
+    Args:
+        user: The authenticated caller.
+
+    Returns:
+        osrlib's packaged `LICENSE-OGL.md`, verbatim.
+    """
+    return catalog_license()
 
 
 def _importers(request: Request) -> dict[str, GeometryImporter]:

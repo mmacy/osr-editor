@@ -13,6 +13,7 @@ import type {
   AnySidecarPatch,
   ApiError,
   ApiErrorDetail,
+  CatalogLicenseResponse,
   ConversionState,
   DirectoryListing,
   EditorSidecar,
@@ -135,6 +136,7 @@ export const api = {
     request<TreasureTypeCatalogResponse>('/api/catalogs/treasure-types'),
   getEncounterTableCatalog: () =>
     request<EncounterTableCatalogResponse>('/api/catalogs/encounter-tables'),
+  getCatalogLicense: () => request<CatalogLicenseResponse>('/api/catalogs/license'),
   listImporters: () => request<ImporterListResponse>('/api/importers'),
   sniffImporters: (path: string) =>
     request<SniffResult>('/api/importers/sniff', jsonPost({ path })),

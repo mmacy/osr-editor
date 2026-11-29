@@ -8,7 +8,7 @@ listing (with `py.typed` and the built frontend at `static/index.html`) and
 its dist-info only, that every hashed asset `index.html` references is
 actually in the wheel (the static freshness check — a wrong build order
 produces either a never-built or a stale-mixed static tree, and this catches
-both), ships the license text, and stamps the expected metadata; that the
+both), ships the license text and the bundled npm packages' notices, and stamps the expected metadata; that the
 sdist carries the build inputs including the built static tree (`frontend/`
 is deliberately absent, so the built frontend is a shipped build input and a
 wheel built from the sdist needs no node); and — the licensing fence,
@@ -105,6 +105,27 @@ def check_static_freshness(members: list[str], index_html: str, errors: list[str
             errors.append(f"index.html references {reference} but the wheel has no {expected}")
 
 
+def check_notices_text(member: str, notices: str, errors: list[str]) -> None:
+    """Require license text under every bundled package's entry in the notices file.
+
+    Vite writes a heading alone for a package that includes no LICENSE file,
+    and `frontend/notices.ts` fills those in from its supplements. An entry
+    still without text means a notice the package's license requires is absent.
+
+    Args:
+        member: The notices file's member name, for the failure message.
+        notices: The decoded notices file.
+        errors: The running failure list; findings are appended, not raised.
+    """
+    entries = re.split(r"^## ", notices, flags=re.MULTILINE)[1:]
+    if not entries:
+        errors.append(f"{member} lists no bundled packages")
+    for entry in entries:
+        heading, _, body = entry.partition("\n")
+        if not body.strip():
+            errors.append(f"{member} has no license text for {heading.strip()}")
+
+
 def check_wheel(wheel_path: Path, version: str, project: dict, errors: list[str]) -> None:
     """Audit the wheel's tag, contents, static freshness, license, and METADATA.
 
@@ -142,6 +163,18 @@ def check_wheel(wheel_path: Path, version: str, project: dict, errors: list[str]
 
         if f"{dist_info}/licenses/LICENSE" not in members:
             errors.append(f"wheel is missing {dist_info}/licenses/LICENSE")
+        # The bundled npm packages' notices: Vite writes them beside index.html,
+        # and license-files copies them into the dist-info. uv_build skips a
+        # license-files entry that matches nothing, so this is the check that
+        # a build without the notices fails.
+        for notices in (
+            "osreditor/static/THIRD-PARTY-NOTICES.md",
+            f"{dist_info}/licenses/src/osreditor/static/THIRD-PARTY-NOTICES.md",
+        ):
+            if notices not in members:
+                errors.append(f"wheel is missing {notices} — the frontend build did not write its notices")
+            else:
+                check_notices_text(notices, wheel.read(notices).decode("utf-8"), errors)
 
         try:
             wheel_file = wheel.read(f"{dist_info}/WHEEL").decode("utf-8")

@@ -566,7 +566,8 @@ function CloneItemBody({
       <DialogHeader>
         <DialogTitle>Clone {source.name}</DialogTitle>
         <DialogDescription>
-          The whole template is copied; edit any field afterwards.
+          The whole template is copied, and you can edit any field afterwards. The clone copies this
+          SRD entry, which is Open Game Content, into your adventure document.
         </DialogDescription>
       </DialogHeader>
       <div className="flex flex-col gap-3">

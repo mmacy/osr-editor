@@ -1230,6 +1230,32 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/catalogs/license": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Catalog License
+         * @description Report the Open Game License that covers every catalog route's content.
+         *
+         *     Args:
+         *         user: The authenticated caller.
+         *
+         *     Returns:
+         *         osrlib's packaged `LICENSE-OGL.md`, verbatim.
+         */
+        get: operations["get_catalog_license_api_catalogs_license_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/importers": {
         parameters: {
             query?: never;
@@ -1978,6 +2004,14 @@ export interface components {
             item_type: string;
             /** Cost Gp */
             cost_gp: number;
+        };
+        /**
+         * CatalogLicenseResponse
+         * @description The Open Game License that covers the catalogs, as osrlib ships it.
+         */
+        CatalogLicenseResponse: {
+            /** Text */
+            text: string;
         };
         /**
          * CatalogMagicItem
@@ -8401,6 +8435,26 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EncounterTableCatalogResponse"];
+                };
+            };
+        };
+    };
+    get_catalog_license_api_catalogs_license_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogLicenseResponse"];
                 };
             };
         };

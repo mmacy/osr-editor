@@ -9,6 +9,8 @@ Two ways in:
 - **New monster** starts from scratch: an id and a name get you a valid stock one-hit-die stat block the detail editor then reshapes field by field.
 - **Clone catalog monster** copies any stock monster's whole stat block as the starting point, free id suggested.
 
+A clone copies the catalog monster's SRD entry, including its descriptive text, into your adventure document. That text is Open Game Content, so a document that contains a cloned monster contains Open Game Content, and if you share the document, you must include the Open Game License with its Section 15 notice. [Licensing](../licensing.md#cloned-catalog-entries) explains what that means and where to get the license.
+
 The monster picker on an encounter card offers a **Create monster…** shortcut into the same flow, so a monster you haven't made yet never breaks your stocking stride.
 
 ![The monsters section: the bundled template list beside the stat-block editor](../assets/screenshots/monsters-section-light.png#only-light)

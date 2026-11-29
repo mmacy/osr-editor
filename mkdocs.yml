@@ -103,7 +103,11 @@ nav:
   - Reference:
       - The CLI and configuration: reference/cli-and-configuration.md
       - Writing a geometry importer: reference/writing-a-geometry-importer.md
-  - Licensing: licensing.md
+  # The Open Game License page includes the repository's LICENSE-OGL.md through
+  # snippets, so the site and the repository show the same text.
+  - Licensing:
+      - licensing.md
+      - Open Game License: open-game-license.md
 
 plugins:
   - search

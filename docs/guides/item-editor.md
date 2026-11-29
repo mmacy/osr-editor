@@ -11,6 +11,8 @@ Two ways in:
 - **New item** starts from scratch. Choose a kind — weapon, armour, gear, or ammunition — give it an id and a name, and a valid starter template of that kind is created for the detail form to reshape.
 - **Clone catalog item** copies an existing item as the starting point: "like a torch, but…". The dialog suggests a free id, and every field is yours to change afterwards.
 
+A clone copies the catalog item's SRD entry into your adventure document. That entry is Open Game Content, so a document that contains a cloned item contains Open Game Content, and if you share the document, you must include the Open Game License with its Section 15 notice. [Licensing](../licensing.md#cloned-catalog-entries) explains what that means and where to get the license.
+
 ![The items section: the bundled item list beside the per-kind detail form](../assets/screenshots/items-section-light.png#only-light)
 ![The items section: the bundled item list beside the per-kind detail form](../assets/screenshots/items-section-dark.png#only-dark)
 
