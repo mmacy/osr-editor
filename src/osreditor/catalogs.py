@@ -21,6 +21,7 @@ server-side, no consumer.
 """
 
 from functools import cache
+from importlib.resources import files
 
 from osrlib.core.alignment import Alignment
 from osrlib.core.items import ItemTemplate, MagicItemCategory
@@ -34,6 +35,7 @@ from osreditor.errors import CatalogItemNotFoundError, CatalogMonsterNotFoundErr
 
 __all__ = [
     "CatalogItem",
+    "CatalogLicenseResponse",
     "CatalogMagicItem",
     "CatalogMonster",
     "CatalogTreasureType",
@@ -43,6 +45,7 @@ __all__ = [
     "MonsterCatalogResponse",
     "TreasureTypeCatalogResponse",
     "catalog_item",
+    "catalog_license",
     "catalog_monster",
     "encounter_table_catalog",
     "equipment_catalog",
@@ -143,6 +146,15 @@ class TreasureTypeCatalogResponse(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     treasure_types: tuple[CatalogTreasureType, ...]
+
+
+class CatalogLicenseResponse(BaseModel):
+    """The Open Game License that covers the catalogs, as osrlib ships it."""
+
+    model_config = ConfigDict(frozen=True)
+
+    text: str
+    """The Markdown text of osrlib's packaged `LICENSE-OGL.md`, with its Section 15 notice."""
 
 
 class EncounterTableCatalogResponse(BaseModel):
@@ -297,3 +309,18 @@ def encounter_table_catalog() -> EncounterTableCatalogResponse:
         The six compiled dungeon tables, verbatim.
     """
     return EncounterTableCatalogResponse(tables=load_encounter_tables().tables)
+
+
+@cache
+def catalog_license() -> CatalogLicenseResponse:
+    """Read the Open Game License from the installed osrlib package.
+
+    The catalogs are Open Game Content that osrlib compiles from the Old-School
+    Essentials System Reference Document. The OGL requires a copy of the
+    license with any display of that content, so the editor serves the copy
+    osrlib ships beside the data rather than a copy of its own.
+
+    Returns:
+        The text of `osrlib/data/LICENSE-OGL.md`.
+    """
+    return CatalogLicenseResponse(text=(files("osrlib.data") / "LICENSE-OGL.md").read_text(encoding="utf-8"))

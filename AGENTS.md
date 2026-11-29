@@ -89,7 +89,13 @@ The version lives in `pyproject.toml` alone and the bump procedure is: edit the 
 
 ## Licensing
 
-Package code is MIT. osr-editor ships no game content — osrlib carries the OGL data. Modules users author or convert are theirs and stay in their project directories; no editor feature may persist module content outside the user's project or workdir, except explicit user-invoked publish and export to destinations the user chooses.
+Package code is MIT, and the wheel contains no game content. The catalogs the app displays are osrlib's Open Game Content (OGC), read from the installed osrlib at run time, and `GET /api/catalogs/license` serves osrlib's packaged `LICENSE-OGL.md` to the **Open Game License** button in the project and conversion screen headers. Any new screen that displays catalog content gets that button too.
+
+- `LICENSE-OGL.md` is the repository's OGL section 8 designation followed by the license body, which `tests/test_licensing.py` holds byte-identical to the installed osrlib copy. When a change adds OGC to the repository or the docs (a screenshot of a catalog entry, a quoted SRD passage), update the header's list in the same PR. The docs site includes the file through snippets on `docs/open-game-license.md`.
+- The name "Old-School Essentials" may appear only as attribution (where data came from), never in a title, tagline, description, or keyword that says what the editor is or works with. The projects use the OGL alone, not Necrotic Gnome's Third-Party License.
+- Cloning a catalog monster or item copies its SRD entry into the user's document, and the clone dialogs and docs say so.
+- A module a user writes is theirs. A document converted from a published module contains the publisher's text and is governed by the publisher's copyright and license. Either kind stays in the user's project directory: no editor feature may persist module content outside the user's project or workdir, except explicit user-invoked publish and export to destinations the user chooses.
+- The Vite build writes `static/THIRD-PARTY-NOTICES.md` (the bundled npm packages and their license texts), which ships in the wheel and its `licenses/` directory. `scripts/release/check_dist.py` fails a wheel without it.
 
 ## Readability when communicating with the user and writing docs
 

@@ -10,6 +10,7 @@ import { DiagnosticsPanel } from '@/components/diagnostics-panel'
 import { ExportDialog } from '@/components/export-dialog'
 import { FidelityDialog } from '@/components/fidelity-dialog'
 import { ItemsSection } from '@/components/items-section'
+import { OpenGameLicenseButton } from '@/components/license-dialog'
 import { MonsterResolutionPanel } from '@/components/monster-resolution-panel'
 import { MonstersSection } from '@/components/monsters-section'
 import { PipelinePanel } from '@/components/pipeline-panel'
@@ -192,6 +193,7 @@ export function ProjectScreen() {
         <ProviderSettingsButton />
         <ExportDialog />
         <PublishDialog onNavigate={navigateTo} />
+        <OpenGameLicenseButton />
       </header>
 
       <ResizablePanelGroup

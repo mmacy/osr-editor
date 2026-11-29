@@ -3,11 +3,20 @@ name = "osr-editor"
 version = "0.2.0"
 description = "Local GUI editor for creating and modifying osrlib adventure modules."
 readme = "README.md"
+# The code is MIT, and the built package contains no Open Game Content: the editor
+# reads osrlib's catalogs and osrlib's copy of the OGL from the installed osrlib at
+# run time. The notices file is the Vite build's list of the npm packages bundled
+# into static/, with their license texts. It exists only after `npm run build`, and
+# uv_build skips a license-files entry that matches nothing, so a backend-only
+# `uv sync` still builds. scripts/release/check_dist.py requires it in the release wheel.
 license = "MIT"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "src/osreditor/static/THIRD-PARTY-NOTICES.md"]
 authors = [{ name = "Marsh Macy" }]
 requires-python = ">=3.14"
 keywords = [
+    # No "old-school-essentials" here: PyPI keywords are a search surface, and the
+    # name is Product Identity under the SRD's own designation. Attribution belongs
+    # in the OGL section 15 notice and the licensing docs, not in discovery terms.
     "bx",
     "osr",
     "ttrpg",
@@ -15,7 +24,6 @@ keywords = [
     "dungeon",
     "editor",
     "osrlib",
-    "old-school-essentials",
 ]
 # Python :: 3.14 only — the version CI tests (the family rule); no License ::
 # classifier beside the SPDX expression, per PEP 639.

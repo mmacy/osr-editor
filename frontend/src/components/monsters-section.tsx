@@ -550,7 +550,8 @@ function CloneMonsterBody({
       <DialogHeader>
         <DialogTitle>Clone {source.name}</DialogTitle>
         <DialogDescription>
-          The whole stat block is copied; edit any field afterwards.
+          The whole stat block is copied, and you can edit any field afterwards. The clone copies
+          this SRD entry&rsquo;s text, which is Open Game Content, into your adventure document.
         </DialogDescription>
       </DialogHeader>
       <div className="flex flex-col gap-3">

@@ -152,6 +152,8 @@ test('the clone flow fetches a shipped source, prefills the next-free id, and st
   await waitFor(() => expect(getCatalogItem).toHaveBeenCalledWith('torch'))
   const idField = await screen.findByLabelText('Id')
   expect(idField).toHaveValue('torch-1')
+  // The clone puts an SRD entry in the user's document, so the dialog says so.
+  expect(screen.getByText(/which is Open Game Content, into your adventure/)).toBeInTheDocument()
   fireEvent.click(screen.getByRole('button', { name: 'Add to the adventure' }))
   await waitFor(() => expect(postOps).toHaveBeenCalledTimes(1))
   const [, , ops] = postOps.mock.calls[0]

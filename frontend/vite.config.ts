@@ -16,6 +16,11 @@ export default defineConfig({
     // The backend serves exactly what the wheel will someday ship.
     outDir: '../src/osreditor/static',
     emptyOutDir: true,
+    // The bundle includes the npm dependencies' code, and their licenses
+    // (MIT and others) require their notices to travel with it. Vite writes
+    // every bundled package's name, version, and license text to this file
+    // beside index.html, so the wheel ships it with the static tree.
+    license: { fileName: 'THIRD-PARTY-NOTICES.md' },
   },
   server: {
     proxy: {
