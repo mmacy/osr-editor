@@ -14,7 +14,7 @@ The game content comes from [osrlib](https://mmacy.github.io/osrlib-python/), wh
 
 When you clone a catalog monster or item, the editor copies the whole SRD entry into your `adventure.json`, including a monster's descriptive text. Editing the copy afterwards doesn't change that, because the OGL also covers modified Open Game Content. A document that contains cloned entries therefore contains Open Game Content, and if you share it, you must include the OGL with its Section 15 notice. You can copy the license from the [Open Game License](open-game-license.md) page, or from `LICENSE-OGL.md` in the osrlib package.
 
-The OGL doesn't let you use the name "Old-School Essentials" or "Necrotic Gnome" to describe your adventure or to claim compatibility, because the SRD designates both names as Product Identity.
+The OGL doesn't let you use the name "Old-School Essentials" or "Necrotic Gnome" to describe your adventure or to claim compatibility, because the SRD designates both names as Product Identity. To use the names that way, you need a separate agreement with Necrotic Gnome, such as its third-party license, which has terms of its own.
 
 ## Who owns your modules
 
